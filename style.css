@@ -1,0 +1,172 @@
+/* Base rules */
+[hidden]{display:none!important}
+html{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+/* Layout: slim HUD on top, one framed night-room stage below. Start and game-over panels sit over the stage. */
+:root{
+  --bg:#10102a;
+  --stage:#1a1a40;
+  --lamp:#ffb84a;
+  --blood:#e5484d;
+  --ink:#f3ecdf;
+  --mute:#a3a0c8;
+  --ok:#6bd68e;
+  --display:"Baloo 2","Trebuchet MS",sans-serif;
+  --body:"Hind","Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  display:flex;
+  flex-direction:column;
+  padding-block:0 12px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  overflow:hidden;
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hud{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:16px;
+  align-items:center;
+  padding-block:12px;
+}
+.lbl{
+  display:block;
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--mute);
+}
+.val{
+  display:block;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.9rem;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.stat{min-width:3.2rem}
+.stat.right{text-align:right}
+#combo{color:var(--mute);transition:color .15s}
+#combo.hot{color:var(--lamp)}
+.bar{
+  margin-top:6px;
+  height:12px;
+  border-radius:6px;
+  background:#05051a;
+  border:1px solid #2c2b5c;
+  overflow:hidden;
+}
+#barfill{
+  height:100%;
+  width:100%;
+  background:var(--ok);
+  border-radius:6px;
+  transition:width .12s linear;
+}
+.stage{
+  position:relative;
+  flex:1;
+  min-height:0;
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--stage);
+  border:1px solid #2c2b5c;
+}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.panel{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:24px 20px;
+  text-align:center;
+  background:rgba(16,16,42,.84);
+  overflow-y:auto;
+}
+.panel h1,.panel h2{
+  margin:0;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(2.5rem,13vw,3.8rem);
+  line-height:.92;
+  color:var(--lamp);
+  text-wrap:balance;
+}
+.panel h2{font-size:clamp(2rem,10vw,3rem)}
+.panel p{margin:0;max-width:30ch;color:var(--ink);line-height:1.45;text-wrap:balance}
+.rules{
+  list-style:none;
+  margin:4px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:32ch;
+  text-align:left;
+  color:var(--mute);
+  font-size:.95rem;
+  line-height:1.35;
+}
+.rules li{position:relative;padding-left:18px}
+.rules li::before{
+  content:"";
+  position:absolute;
+  left:0;top:.55em;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--lamp);
+}
+.btn{
+  margin-top:6px;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.35rem;
+  color:#1b1204;
+  background:var(--lamp);
+  border:0;
+  border-radius:999px;
+  padding:10px 34px 8px;
+  box-shadow:0 6px 0 #a8681a;
+  cursor:pointer;
+  transition:transform .06s,box-shadow .06s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a8681a}
+.btn:focus-visible,.snd:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.snd{
+  background:none;border:0;padding:6px 10px;
+  font:inherit;font-size:.85rem;color:var(--mute);
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.meta{font-size:.9rem;color:var(--mute)}
+.big{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:4.2rem;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.badge{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1rem;
+  color:#1b1204;
+  background:var(--ok);
+  padding:2px 14px 0;
+  border-radius:999px;
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Machhar Maar</title>
+  <meta name="description" content="Dadaji ki neend bachane wala tap game. Machharon ko maaro, combo banao, aur palang par galti se tap mat karo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hud">
+  <div class="stat"><span class="lbl">Score</span><span class="val" id="score">0</span></div>
+  <div class="sleep">
+    <span class="lbl">Dadaji ki neend</span>
+    <div class="bar" role="progressbar" aria-label="Dadaji ki neend" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="barfill"></div></div>
+  </div>
+  <div class="stat right"><span class="lbl">Combo</span><span class="val" id="combo">x1</span></div>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="cv" role="img" aria-label="Raat ka kamra. Dadaji palang par so rahe hain aur machhar unke upar ud rahe hain."></canvas>
+
+  <section class="panel" id="start">
+    <h1>Machhar<br>Maar</h1>
+    <p>Dadaji gehri neend mein hain. Machhar unhe jagane aa rahe hain.</p>
+    <ul class="rules">
+      <li>Machhar par tap karo, wo wahin khatam.</li>
+      <li>Kaat liya to Dadaji ki neend ghatti hai. Neend khatam, game khatam.</li>
+      <li>Sunehri tiger machhar tez hain, 3 point dete hain.</li>
+      <li>Khali palang par tap mat karna, Dadaji ko lagegi.</li>
+    </ul>
+    <button class="btn" id="go" type="button">Shuru karo</button>
+    <span class="meta" id="sBest" hidden></span>
+    <button class="snd" type="button">Awaaz: ON</button>
+  </section>
+
+  <section class="panel" id="over" hidden>
+    <h2>Dadaji uth gaye!</h2>
+    <span class="badge" id="newBest" hidden>Naya record!</span>
+    <div class="big" id="oScore">0</div>
+    <p id="oMsg"></p>
+    <span class="meta">Machhar maare: <b id="oKills">0</b> &nbsp;|&nbsp; Best: <b id="oBest">0</b></span>
+    <button class="btn" id="again" type="button">Phir se khelo</button>
+    <button class="snd" type="button">Awaaz: ON</button>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
