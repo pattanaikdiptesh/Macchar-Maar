@@ -2,6 +2,8 @@
 
 Dadaji ki neend bachane wala tap game. Machhar Dadaji ko kaatne aate hain, aap tap karke unhe maarte ho.
 
+**Abhi khelo:** https://pattanaikdiptesh.github.io/Macchar-Maar/
+
 ## Kaise khelein
 
 - Machhar par tap karo, wo wahin khatam.
@@ -31,3 +33,7 @@ phir `http://localhost:8000` kholo.
 - Best score aur awaaz ki setting browser ke `localStorage` mein save hoti hai.
 - Fonts (Baloo 2 aur Hind) Google Fonts se aate hain. Internet na ho to fallback fonts dikhte hain.
 - Koi build step ya dependency nahi hai.
+
+## License
+
+MIT License. Details `LICENSE` file mein hain.
